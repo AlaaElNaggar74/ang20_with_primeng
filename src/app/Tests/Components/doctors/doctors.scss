@@ -1,0 +1,117 @@
+// doctors.scss
+.doctors-container {
+  padding: 20px;
+  background: #f8f9fa;
+  min-height: calc(100vh - 100px);
+
+  .card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+    p-toolbar {
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 250px;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+
+      h3 {
+        margin: 0;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .total-doctors {
+        color: #667eea;
+        font-weight: 500;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+
+      .mr-1 {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      label {
+        font-weight: 600;
+        color: #333;
+      }
+
+      input, p-dropdown, p-inputNumber, textarea {
+        width: 100%;
+      }
+
+      .error {
+        color: #f44336;
+        font-size: 12px;
+      }
+
+      &.full-width {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .delete-confirm {
+    text-align: center;
+    padding: 20px;
+
+    i {
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin: 15px 0;
+      font-size: 16px;
+    }
+
+    .warning {
+      color: #f44336;
+      font-size: 14px;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .doctors-container {
+    padding: 10px;
+
+    .form-grid {
+      grid-template-columns: 1fr;
+
+      .field.full-width {
+        grid-column: span 1;
+      }
+    }
+
+    .search-input {
+      width: 150px !important;
+    }
+  }
+}

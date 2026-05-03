@@ -1,0 +1,74 @@
+<!-- doctors-details.html -->
+<div class="details-container">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>جاري تحميل البيانات...</p>
+  </div>
+
+  <div *ngIf="!loading && doctor" class="details-card">
+    <div class="card-header">
+      <h2>تفاصيل الطبيب</h2>
+      <button class="btn-back" (click)="goBack()">
+        <i class="pi pi-arrow-right"></i>
+        رجوع
+      </button>
+    </div>
+
+    <div class="card-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <label>الاسم الكامل:</label>
+          <span class="value">{{ doctor.name }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>اللقب العلمي:</label>
+          <span class="value">{{ doctor.title }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>النوع:</label>
+          <span class="value badge" [class.male]="doctor.gender === 'Male'" [class.female]="doctor.gender === 'Female'">
+            {{ doctor.gender === 'Male' ? 'ذكر' : 'أنثى' }}
+          </span>
+        </div>
+
+        <div class="info-item">
+          <label>العمر:</label>
+          <span class="value">{{ doctor.age }} سنة</span>
+        </div>
+
+        <div class="info-item">
+          <label>رقم الهاتف:</label>
+          <span class="value">{{ doctor.phone }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>المدينة:</label>
+          <span class="value">{{ doctor.city }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>الرقم البريدي:</label>
+          <span class="value">{{ doctor.pincode }}</span>
+        </div>
+
+        <div class="info-item full-width">
+          <label>العنوان:</label>
+          <span class="value">{{ doctor.address }}</span>
+        </div>
+
+        <div class="info-item full-width" *ngIf="doctor.hospitalization">
+          <label>مكان العلاج:</label>
+          <span class="value">{{ doctor.hospitalization }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !doctor" class="error-message">
+    <i class="pi pi-exclamation-triangle"></i>
+    <p>عذراً، لم يتم العثور على بيانات الطبيب</p>
+    <button class="btn-back" (click)="goBack()">العودة للقائمة</button>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<!-- nav.html -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-links" [class.active]="isMenuOpen">
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()"> 🏠 الرئيسية </a>
+
+      <a routerLink="/doctors" routerLinkActive="active" (click)="closeMenu()">
+        👨‍⚕️ الأطباء Front
+      </a>
+
+      <a routerLink="/simple-doctors" routerLinkActive="active" (click)="closeMenu()">
+        📋 الأطباء 2 Front
+      </a>
+
+      <a routerLink="/Doctor-Pagination-Select" routerLinkActive="active" (click)="closeMenu()">
+        📊 Selected Pagination Front
+      </a>
+
+      <a routerLink="/doctor-with-cash" routerLinkActive="active" (click)="closeMenu()">
+        📊 Cashing
+      </a>
+
+      <!-- <a routerLink="/patients" routerLinkActive="active" (click)="closeMenu()">
+        👤 المرضى
+      </a> -->
+      <!-- <a routerLink="/appointments" routerLinkActive="active" (click)="closeMenu()">
+        📅 المواعيد
+      </a>
+      <a routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">
+        📊 التقارير
+      </a>
+      <a routerLink="/files" routerLinkActive="active" (click)="closeMenu()">
+        📁 الملفات
+      </a>
+      <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">
+        ⚙️ الإعدادات
+      </a>
+      <a routerLink="/calendar" routerLinkActive="active" (click)="closeMenu()">
+        📆 التقويم
+      </a>
+      <a routerLink="/profile" routerLinkActive="active" (click)="closeMenu()">
+        👤 الملف الشخصي
+      </a> -->
+    </div>
+  </div>
+</nav>

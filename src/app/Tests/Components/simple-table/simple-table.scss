@@ -1,0 +1,44 @@
+// simple-table.scss
+.simple-table-container {
+  padding: 20px;
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .loading, .no-data {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+  
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    
+    th, td {
+      padding: 12px;
+      text-align: right;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+    }
+    
+    tr:hover {
+      background: #f5f5f5;
+    }
+  }
+}
+
+.active-row {
+  background-color: #ffeaa7 !important;
+  font-weight: bold;
+}

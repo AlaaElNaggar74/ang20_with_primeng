@@ -1,0 +1,41 @@
+<!-- simple-table.html -->
+<div class="simple-table-container">
+  <h2>قائمة الأطباء</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="loading">جاري التحميل...</div>
+
+  <!-- Table -->
+  <table *ngIf="!loading() && doctors().length > 0" class="simple-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>الاسم</th>
+        <th>اللقب</th>
+        <th>النوع</th>
+        <th>العمر</th>
+        <th>المدينة</th>
+        <th>الهاتف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let doctor of doctors(); let i = index"
+        [class.active-row]="doctor.id == selectedId()"
+        (dblclick)="viewDetails(doctor)"
+        style="cursor: pointer"
+      >
+        <td>{{ i + 1 }}</td>
+        <td>{{ doctor.name }}</td>
+        <td>{{ doctor.title }}</td>
+        <td>{{ doctor.gender === 'Male' ? 'ذكر' : 'أنثى' }}</td>
+        <td>{{ doctor.age }}</td>
+        <td>{{ doctor.city }}</td>
+        <td>{{ doctor.phone }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No Data -->
+  <div *ngIf="!loading() && doctors().length === 0" class="no-data">لا توجد بيانات</div>
+</div>

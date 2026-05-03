@@ -1,0 +1,289 @@
+<!-- doctors.html -->
+<div class="doctors-container">
+  <div class="card">
+    <p-toolbar>
+      <div class="p-toolbar-group-start">
+        <p-button
+          label="إضافة طبيب جديد"
+          icon="pi pi-plus"
+          severity="success"
+          (click)="openNew()"
+          class="mr-2"
+        >
+        </p-button>
+      </div>
+
+      <div class="p-toolbar-group-end">
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-search"></p-inputicon>
+          <input
+            pInputText
+            type="text"
+            [(ngModel)]="searchValue"
+            placeholder="بحث..."
+            class="search-input"
+          />
+        </p-iconfield>
+      </div>
+    </p-toolbar>
+
+    <p-table
+      [value]="doctors() | filterBy: searchValue"
+      [loading]="loading()"
+      [paginator]="true"
+      (onPage)="onPageChange($event)"
+      [(first)]="first"
+      [rows]="10"
+      [rowsPerPageOptions]="[5, 10, 25, 50]"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      styleClass="p-datatable-gridlines"
+      currentPageReportTemplate="عرض {first} إلى {last} من {totalRecords} طبيب"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="table-header">
+          <h3>قائمة الأطباء</h3>
+          <span class="total-doctors"
+            >إجمالي الأطباء: {{ (doctors() | filterBy: searchValue).length }}</span
+          >
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th>الاسم</th>
+          <th>اللقب</th>
+          <th>النوع</th>
+          <th>العمر</th>
+          <th>المدينة</th>
+          <th>رقم الهاتف</th>
+          <th style="width: 120px">الإجراءات</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-doctor let-i="rowIndex">
+        <tr (dblclick)="viewDetails(doctor)" style="cursor: pointer" [class.active-row]="doctor.id == selectedId()">
+          <td>{{ i + 1 }}</td>
+          <td>{{ doctor.name }}</td>
+          <td>{{ doctor.title }}</td>
+          <td>
+            <span
+              class="gender-badge"
+              [class.male]="doctor.gender === 'Male'"
+              [class.female]="doctor.gender === 'Female'"
+            >
+              {{ getGenderLabel(doctor.gender) }}
+            </span>
+          </td>
+          <td>{{ doctor.age }} سنة</td>
+          <td>{{ doctor.address }}</td>
+          <td>{{ doctor.phone }}</td>
+          <!-- doctors.html - استبدل p-button بـ buttons عادية -->
+          <td>
+            <div class="action-buttons">
+              <button
+                class="btn btn-info btn-sm me-1"
+                (click)="editDoctor(doctor)"
+                title="عرض التفاصيل"
+              >
+                التفاصيل
+                <!-- <i class="pi-arrow-circle-up"></i> -->
+              </button>
+              <button
+                class="btn btn-warning btn-sm me-1"
+                (click)="editDoctor(doctor)"
+                title="تعديل"
+              >
+                <!-- <i class="pi pi-check" style="color: slateblue"></i> -->
+                تعديل
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="deleteDoctor(doctor)" title="حذف">
+                <!-- <i class="fas fa-trash"></i> -->
+                حذف
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="8" class="text-center">لا توجد بيانات للعرض</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Dialog for Add/Edit -->
+  <p-dialog
+    header="{{ selectedDoctor ? 'تعديل بيانات الطبيب' : 'إضافة طبيب جديد' }}"
+    [(visible)]="doctorDialog"
+    [modal]="true"
+    [style]="{ width: '50rem' }"
+    [draggable]="false"
+    [resizable]="false"
+    class="doctor-dialog"
+  >
+    <form [formGroup]="doctorForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">الاسم الكامل *</label>
+          <input pInputText id="name" formControlName="name" placeholder="أدخل اسم الطبيب" />
+          <small
+            class="error"
+            *ngIf="doctorForm.get('name')?.invalid && doctorForm.get('name')?.touched"
+          >
+            الاسم مطلوب
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="title">اللقب العلمي *</label>
+          <input pInputText id="title" formControlName="title" placeholder="مثال: دكتور/أستاذ" />
+          <small
+            class="error"
+            *ngIf="doctorForm.get('title')?.invalid && doctorForm.get('title')?.touched"
+          >
+            اللقب مطلوب
+          </small>
+        </div>
+
+        <!-- في الـ HTML استخدم p-select بدلاً من p-dropdown -->
+        <div class="field">
+          <label for="gender">النوع *</label>
+          <p-select
+            id="gender"
+            formControlName="gender"
+            [options]="genders"
+            placeholder="اختر النوع"
+            optionLabel="label"
+            optionValue="value"
+            [style]="{ width: '100%' }"
+          >
+          </p-select>
+          <small
+            class="error"
+            *ngIf="doctorForm.get('gender')?.invalid && doctorForm.get('gender')?.touched"
+          >
+            النوع مطلوب
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="age">العمر *</label>
+          <p-inputNumber
+            id="age"
+            formControlName="age"
+            [min]="0"
+            [max]="150"
+            placeholder="العمر"
+            [style]="{ width: '100%' }"
+          >
+          </p-inputNumber>
+          <small
+            class="error"
+            *ngIf="doctorForm.get('age')?.invalid && doctorForm.get('age')?.touched"
+          >
+            عمر صحيح مطلوب
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الهاتف *</label>
+          <input pInputText id="phone" formControlName="phone" placeholder="01xxxxxxxxx" />
+          <small
+            class="error"
+            *ngIf="doctorForm.get('phone')?.invalid && doctorForm.get('phone')?.touched"
+          >
+            رقم هاتف صحيح مطلوب
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="city">المدينة *</label>
+          <input pInputText id="city" formControlName="city" placeholder="المدينة" />
+          <small
+            class="error"
+            *ngIf="doctorForm.get('city')?.invalid && doctorForm.get('city')?.touched"
+          >
+            المدينة مطلوبة
+          </small>
+        </div>
+
+        <div class="field full-width">
+          <label for="address">العنوان *</label>
+          <textarea
+            pInputTextarea
+            id="address"
+            formControlName="address"
+            rows="2"
+            placeholder="العنوان الكامل"
+          ></textarea>
+          <small
+            class="error"
+            *ngIf="doctorForm.get('address')?.invalid && doctorForm.get('address')?.touched"
+          >
+            العنوان مطلوب
+          </small>
+        </div>
+
+        <div class="field full-width">
+          <label for="hospitalization">مكان العلاج / المستشفى</label>
+          <input
+            pInputText
+            id="hospitalization"
+            formControlName="hospitalization"
+            placeholder="اسم المستشفى أو المركز الطبي"
+          />
+        </div>
+      </div>
+    </form>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        icon="pi pi-times"
+        label="إلغاء"
+        severity="secondary"
+        (click)="doctorDialog = false"
+      ></p-button>
+      <p-button icon="pi pi-check" label="حفظ" severity="primary" (click)="saveDoctor()"></p-button>
+    </ng-template>
+  </p-dialog>
+
+  <!-- Confirm Delete Dialog -->
+  <p-dialog
+    header="تأكيد الحذف"
+    [(visible)]="deleteDialog"
+    [modal]="true"
+    [style]="{ width: '30rem' }"
+    [closable]="false"
+  >
+    <div class="delete-confirm">
+      <i class="pi pi-exclamation-triangle" style="font-size: 3rem; color: #fbbf24"></i>
+      <p>
+        هل أنت متأكد من حذف الدكتور <strong>{{ selectedDoctor?.name }}</strong
+        >؟
+      </p>
+      <p class="warning">لا يمكن التراجع عن هذا الإجراء!</p>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        icon="pi pi-times"
+        label="إلغاء"
+        severity="secondary"
+        (click)="deleteDialog = false"
+      ></p-button>
+      <p-button
+        icon="pi pi-trash"
+        label="حذف"
+        severity="danger"
+        (click)="confirmDelete()"
+      ></p-button>
+    </ng-template>
+  </p-dialog>
+
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+</div>
